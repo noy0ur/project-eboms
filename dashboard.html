@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EBOMS Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f2f4f8;
+        }
+
+        .header {
+            background: #123456;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            background: #234567;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #087eaa;
+        }
+
+        .main {
+            margin-left: 220px;
+            padding: 25px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 180px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px #ccc;
+        }
+
+        .card h2 {
+            color: #087eaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>EBOMS - Enterprise Business Management</h2>
+    </div>
+
+    <div class="sidebar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="employees.html">Employees</a>
+        <a href="customer.html">Customer</a>
+        <a href="projects.html">Projects</a>
+        <a href="operations.html">Operations</a>
+        <a href="finance.html">Finance</a>
+        <a href="reports.html">Reports</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <h2>Welcome to EBOMS Dashboard</h2>
+        <p>Manage your business and daily operations.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Employees</h3>
+                <h2>05</h2>
+            </div>
+
+            <div class="card">
+                <h3>Departments</h3>
+                <h2>03</h2>
+            </div>
+
+            <div class="card">
+                <h3>Projects</h3>
+                <h2>18</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending Tasks</h3>
+                <h2>25</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

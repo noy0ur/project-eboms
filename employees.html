@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management - EBOMS</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f2f4f8;
+        }
+
+        .header {
+            background: #123456;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .main {
+            padding: 25px;
+        }
+
+        h2 {
+            color: #123456;
+        }
+
+        .form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #087eaa;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #123456;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>EBOMS - Employee Management</h2>
+    </div>
+
+    <div class="main">
+
+        <h2>Employee Details</h2>
+
+        <div class="form">
+
+            <h3>Add New Employee</h3>
+
+            <input type="text" id="name"
+                   placeholder="Employee Name">
+
+            <input type="text" id="empid"
+                   placeholder="Employee ID">
+
+            <select id="department">
+                <option value="">Select Department</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option>Operations</option>
+                <option>Sales</option>
+            </select>
+
+            <input type="text" id="designation"
+                   placeholder="Designation">
+
+            <button onclick="addEmployee()">Add Employee</button>
+            <button onclick="goBack1()">Go Back</button>
+        </div>
+
+        <h2>Employee List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                </tr>
+            </thead>
+
+            <tbody id="employeeList">
+                <tr>
+                    <td>EMP001</td>
+                    <td>Rahul</td>
+                    <td>IT</td>
+                    <td>Developer</td>
+                </tr>
+
+                <tr>
+                    <td>EMP002</td>
+                    <td>Priya</td>
+                    <td>HR</td>
+                    <td>HR Manager</td>
+                </tr>
+
+                <tr>
+                    <td>EMP003</td>
+                    <td>Arun</td>
+                    <td>Finance</td>
+                    <td>Accountant</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        function addEmployee() {
+
+            let name = document.getElementById("name").value;
+            let id = document.getElementById("empid").value;
+            let dept = document.getElementById("department").value;
+            let designation = document.getElementById("designation").value;
+
+            if (name === "" || id === "" ||
+                dept === "" || designation === "") {
+                alert("Please fill all details!");
+                return;
+            }
+
+            let table = document.getElementById("employeeList");
+
+            let row = table.insertRow();
+
+            row.insertCell(0).innerHTML = id;
+            row.insertCell(1).innerHTML = name;
+            row.insertCell(2).innerHTML = dept;
+            row.insertCell(3).innerHTML = designation;
+
+            document.getElementById("name").value = "";
+            document.getElementById("empid").value = "";
+            document.getElementById("department").value = "";
+            document.getElementById("designation").value = "";
+
+            alert("Employee Added Successfully!");
+        }
+
+        function goBack1() {
+            window.location.href = "dashboard.html";
+        }
+    </script>
+
+</body>
+</html>

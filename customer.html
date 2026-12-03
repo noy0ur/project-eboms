@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #123456;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background: #123456;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            padding: 10px;  
+            background: #087eaa;
+
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background: #123456;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>EBOMS - Customer Management</h2>
+
+    <h3>Add Customer</h3>
+
+    <input type="text" id="name" placeholder="Customer Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="email" id="email" placeholder="Email">
+
+    <button onclick="addCustomer()">Add Customer</button>
+    <button onclick="goBack()">Go Back</button>
+
+
+    <h3>Customer List</h3>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+
+        <tbody id="customerList">
+            <tr>
+                <td>Sameer</td>
+                <td>6305711428</td>
+                <td>shameershaik1499@gmail.com</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function addCustomer() {
+
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            let email = document.getElementById("email").value;
+
+            if (name == "" || phone == "" || email == "") {
+                alert("Please fill all details");
+                return;
+            }
+
+            let table = document.getElementById("customerList");
+
+            let row = table.insertRow();
+
+            row.insertCell(0).innerText = name;
+            row.insertCell(1).innerText = phone;
+            row.insertCell(2).innerText = email;
+
+            document.getElementById("name").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("email").value = "";
+
+            alert("Customer Added Successfully");
+
+        }
+
+        function goBack() {
+            window.location.href = "dashboard.html";
+        }
+    </script>
+
+</body>
+</html>
